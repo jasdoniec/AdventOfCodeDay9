@@ -195,22 +195,23 @@ fn is_full(map: &Vec<Vec<char>>) -> bool {
 
 fn search(
     map: &mut Vec<Vec<char>>,
+    stack: &mut Vec<(usize,usize, Vec<char>, bool)>,
     currPos: (usize, usize),
-    prevPos: (usize, usize),
-    startPos: (usize, usize),
-) -> bool {
-    let curr = map[currPos.0][currPos.1];
+) -> (usize, usize) {
+    let prevMov = stack[stack.len()-1];
 
-    if currPos == startPos && currPos != prevPos {
-        return is_full(map);
-    }
+    let prevPos = (prevMov.0, prevMov.1);
+
+    let curr = map[currPos.0][currPos.1];
 
     if curr != '.' {
         let opt = possible_mov(map, currPos);
         if opt[0] == prevPos {
-            return search(map, opt[1], currPos, startPos);
+            stack.push((currPos.0, currPos.1, Vec::new(), false));
+            return opt[1];
         } else {
-            return search(map, opt[0], currPos, startPos);
+            stack.push((currPos.0, currPos.1, Vec::new(), false));
+            return opt[0];
         }
     }
 
